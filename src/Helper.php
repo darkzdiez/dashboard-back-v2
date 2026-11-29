@@ -29,8 +29,12 @@ if (!function_exists('__dashboardTask')) {
         $icon = null,
         $level = 'info',
         $queue = 'default',
-        Closure $next
+        ?Closure $next = null
     ) {
+        if (! $next instanceof Closure) {
+            throw new InvalidArgumentException('__dashboardTask requires a Closure callback.');
+        }
+
         // Doc
         // * * * * * cd /path-to-your-project && php artisan queue:work >> /dev/null 2>&1
         // php artisan queue:work
